@@ -1,6 +1,6 @@
 # AZExecute Terraform Provider
 
-Provider **0.15.0** adds Full Account Vercel integrations, application secret delivery to custom environments, and Vercel automation task steps.
+Provider **0.16.1** supports freeze periods and allowed windows on reusable [TimeSlots](docs/resources/time_slot.md), [assignments](docs/resources/time_slot_assignment.md) for applications, tasks and certificate templates, and a [TimeSlot lookup](docs/data-sources/time_slot.md) for existing periods.
 
 The public `dyntora/azexecute` provider creates and manages governed Microsoft
 Entra application registrations, groups, and AWS, Vercel, and GitHub integrations through the dedicated AZExecute Terraform API.
@@ -82,7 +82,7 @@ terraform {
   required_providers {
     azexecute = {
       source  = "dyntora/azexecute"
-      version = "~> 0.15"
+      version = "~> 0.16"
     }
   }
 }

@@ -134,11 +134,11 @@ func envBool(names ...string) bool {
 }
 
 func (p *azexecuteProvider) Resources(_ context.Context) []func() resource.Resource {
-	return []func() resource.Resource{NewApplicationResource, NewApplicationRequestResource, NewApplicationOwnerResource, NewApplicationSecretRotationResource, NewVercelDeliveryResource, NewVercelStepResource, NewApplicationGroupRoleAssignmentResource, NewEventListenerResource, NewAZGroupResource, NewAZGroupMembershipResource, NewAWSIntegrationResource, NewVercelIntegrationResource, NewGitHubIntegrationResource}
+	return []func() resource.Resource{NewTimeSlotResource, NewTimeSlotAssignmentResource, NewApplicationResource, NewApplicationRequestResource, NewApplicationOwnerResource, NewApplicationSecretRotationResource, NewVercelDeliveryResource, NewVercelStepResource, NewApplicationGroupRoleAssignmentResource, NewEventListenerResource, NewAZGroupResource, NewAZGroupMembershipResource, NewAWSIntegrationResource, NewVercelIntegrationResource, NewGitHubIntegrationResource}
 }
 
 func (p *azexecuteProvider) DataSources(_ context.Context) []func() datasource.DataSource {
-	return []func() datasource.DataSource{NewCapabilitiesDataSource, NewApplicationDataSource, NewAZGroupDataSource, NewGroupCapabilitiesDataSource, NewAWSIntegrationDataSource, NewVercelIntegrationDataSource, NewGitHubIntegrationDataSource, NewAWSFederationDataSource}
+	return []func() datasource.DataSource{NewTimeSlotDataSource, NewCapabilitiesDataSource, NewApplicationDataSource, NewAZGroupDataSource, NewGroupCapabilitiesDataSource, NewAWSIntegrationDataSource, NewVercelIntegrationDataSource, NewGitHubIntegrationDataSource, NewAWSFederationDataSource}
 }
 
 func stringValue(value types.String, environment, fallback string) string {

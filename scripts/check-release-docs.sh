@@ -21,6 +21,10 @@ required_files=(
   README.md
   CHANGELOG.md
   docs/index.md
+  docs/resources/time_slot.md
+  docs/resources/time_slot_assignment.md
+  docs/data-sources/time_slot.md
+  examples/resources/azexecute_time_slot/resource.tf
   docs/resources/application.md
   docs/resources/application_request.md
   docs/resources/application_owner.md

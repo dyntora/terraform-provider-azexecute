@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.16.1
+
+- Set `behavior = "allowed"` on a TimeSlot to restrict rotation or task execution to allowed windows. Existing TimeSlots default to `freeze`.
+- Override the behavior for an individual application, task or certificate template through its assignment. Change the override in place or use `default` to follow the shared definition.
+
+## 0.16.0
+
+- Create and import personal, team, or tenant-wide freeze periods with `azexecute_time_slot`. Look up an existing TimeSlot by UUID or exact name with the matching data source.
+- Apply the same freeze period to applications, automation tasks, and certificate templates with `azexecute_time_slot_assignment`. Each assignment can be imported or removed independently.
+
 ## 0.15.0
 
 - Set `token_scope = "full_account"` on a Vercel integration to use a Full Account token. Existing team connections keep their team scope.

@@ -225,7 +225,8 @@ func (c *Client) doWithRetry(ctx context.Context, method, path string, input, ou
 		}
 	}
 
-	target := c.endpoint.ResolveReference(&url.URL{Path: strings.TrimLeft(path, "/")})
+	route, query, _ := strings.Cut(path, "?")
+	target := c.endpoint.ResolveReference(&url.URL{Path: strings.TrimLeft(route, "/"), RawQuery: query})
 	token := c.staticToken
 	if token == "" {
 		accessToken, tokenErr := c.credential.GetToken(ctx, policy.TokenRequestOptions{Scopes: []string{c.scope}})

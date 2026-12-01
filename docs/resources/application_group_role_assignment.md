@@ -20,7 +20,7 @@ resource "azexecute_application_group_role_assignment" "readers" {
 - `app_role_id` is the UUID of the app role defined on the target application.
 - `group_object_id` is the Microsoft Entra group object UUID.
 
-When the tenant uses application approval, include the same group and role in the request’s `initial_group_role_assignments`. After approval, a workload identity with application access can maintain that pair. Under the tenant’s automatic application creation policy it can manage group assignments on its managed application. A signed-in caller uses delegated Entra authorization. Writes require Terraform registration configuration and an active application.
+Group role changes require ownership of the application inside AZExecute and use the tenant’s AZExecute application management identity. When the tenant uses application approval, include the same group and role in the request’s `initial_group_role_assignments`. After approval, an owner can maintain that pair. Under automatic application creation, an owner can manage other group assignments too. Writes require Terraform registration configuration and an active application.
 
 Terraform refresh checks the group, role and enterprise application together. Destroy removes that assignment. Import an existing assignment using the three UUIDs in this order.
 
